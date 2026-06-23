@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The Wedding of Risda & Fuad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Marcellus&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FAF5E9;
+    --cream-deep:#F0E6D2;
+    --forest:#33503F;
+    --forest-deep:#203329;
+    --gold:#C2974D;
+    --gold-soft:#E3CB9A;
+    --ink:#2C2A26;
+    --ink-soft:#5B5750;
+    --sage:#8FA88C;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--forest-deep);
+    font-family:'Jost',sans-serif;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{
+    max-width:480px;
+    margin:0 auto;
+    background:var(--cream);
+    position:relative;
+    overflow:hidden;
+    min-height:100vh;
+    box-shadow:0 0 60px rgba(0,0,0,.5);
+  }
+  img{max-width:100%;display:block;}
+  .deco{position:absolute;pointer-events:none;user-select:none;}
+  .deco img{width:100%;}
+
+  /* ---------- COVER ---------- */
+  #cover{
+    position:fixed;
+    inset:0;
+    max-width:480px;
+    margin:0 auto;
+    background:linear-gradient(180deg,var(--forest) 0%,var(--forest-deep) 100%);
+    color:var(--cream);
+    z-index:50;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px 24px;
+    transition:transform .9s ease, opacity .9s ease;
+    overflow:hidden;
+  }
+  #cover.hide{transform:translateY(-100%);opacity:0;pointer-events:none;}
+  #cover .orn-top{position:absolute;top:0;left:0;width:100%;opacity:.85;}
+  #cover .eyebrow{
+    font-family:'Marcellus',serif;
+    letter-spacing:.32em;
+    font-size:12px;
+    color:var(--gold-soft);
+    margin-bottom:18px;
+    text-transform:uppercase;
+  }
+  #cover .names{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:56px;
+    line-height:1.05;
+    color:#fff;
+  }
+  #cover .amp{width:70px;margin:8px auto;opacity:.95;}
+  #cover .cover-date{
+    margin-top:22px;
+    font-family:'Marcellus',serif;
+    font-size:15px;
+    letter-spacing:.06em;
+    color:var(--gold-soft);
+  }
+  #cover .to-block{margin-top:30px;font-size:12px;letter-spacing:.18em;color:var(--sage);text-transform:uppercase;}
+  #cover .to-name{
+    margin-top:6px;
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:22px;
+    color:#fff;
+    text-transform:uppercase;
+  }
+  #cover .open-btn{
+    margin-top:34px;
+    border:1px solid var(--gold-soft);
+    color:#fff;
+    background:rgba(255,255,255,.06);
+    padding:13px 34px;
+    border-radius:30px;
+    font-family:'Jost',sans-serif;
+    font-size:13px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    cursor:pointer;
+  }
+  #cover .open-btn:hover{background:rgba(255,255,255,.14);}
+
+  /* ---------- GENERIC SECTION ---------- */
+  section{
+    position:relative;
+    padding:64px 28px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .label{
+    font-family:'Marcellus',serif;
+    letter-spacing:.28em;
+    font-size:12px;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:6px;
+  }
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- HERO / DATE + COUNTDOWN ---------- */
+  #hero{background:var(--cream);}
+  .hero-photo{width:190px;margin:0 auto 18px;position:relative;}
+  .hero-photo .photo-img{width:100%;border-radius:8px;border:3px solid var(--gold-soft);display:block;}
+  .hero-photo .frame-deco{width:64%;margin:8px auto 0;display:block;opacity:.9;}
+  .couple-photo{width:78%;margin:26px auto 0;}
+  .couple-photo img{width:100%;border-radius:10px;border:3px solid var(--gold-soft);display:block;}
+  #hero .hero-date{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:24px;
+    color:var(--forest);
+    margin-bottom:28px;
+  }
+  .countdown{display:flex;justify-content:center;gap:10px;margin-bottom:26px;}
+  .countdown .box{
+    background:var(--forest);
+    color:#fff;
+    border-radius:10px;
+    padding:12px 6px;
+    width:64px;
+  }
+  .countdown .num{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;}
+  .countdown .unit{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-soft);margin-top:2px;}
+  .btn{
+    display:inline-block;
+    background:var(--forest);
+    color:#fff !important;
+    text-decoration:none;
+    padding:12px 30px;
+    border-radius:30px;
+    font-size:12px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    font-family:'Jost',sans-serif;
+  }
+  .btn.outline{background:transparent;border:1px solid var(--forest);color:var(--forest) !important;}
+
+  /* ---------- QUOTE ---------- */
+  #quote{background:var(--cream-deep);}
+  #quote p{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:17px;
+    line-height:1.7;
+    color:var(--forest-deep);
+    max-width:380px;
+    margin:0 auto;
+  }
+  #quote .src{margin-top:14px;font-size:12px;letter-spacing:.1em;color:var(--gold);}
+
+  /* ---------- PROFILE ---------- */
+  #profile{background:var(--cream);}
+  .person{margin-bottom:38px;}
+  .person:last-child{margin-bottom:0;}
+  .photo-wrap{
+    width:150px;height:190px;
+    margin:0 auto 16px;
+    border-radius:6px;
+    overflow:hidden;
+    border:3px solid var(--gold-soft);
+    background:var(--sage);
+  }
+  .photo-wrap img{width:100%;height:100%;object-fit:cover;}
+  .frame-divider{width:56px;margin:10px auto 0;opacity:.85;}
+  .person .name{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:25px;
+    color:var(--forest-deep);
+  }
+  .person .desc{font-size:13px;color:var(--ink-soft);margin-top:6px;line-height:1.6;}
+
+  /* ---------- AKAD / RESEPSI ---------- */
+  .event-card{
+    background:var(--forest);
+    color:#fff;
+    border-radius:16px;
+    padding:34px 24px;
+    margin-bottom:22px;
+  }
+  .event-card .label{color:var(--gold-soft);}
+  .event-card .day{
+    font-family:'Marcellus',serif;
+    font-size:13px;
+    letter-spacing:.1em;
+    color:var(--sage);
+    text-transform:uppercase;
+    margin-top:10px;
+  }
+  .event-card .date-num{
+    font-family:'Cormorant Garamond',serif;
+    font-size:54px;
+    font-weight:600;
+    line-height:1;
+    margin-top:6px;
+  }
+  .event-card .month{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);margin-top:2px;}
+  .event-card .time{
+    margin-top:14px;
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:18px;
+  }
+  .event-card .place{
+    margin-top:14px;
+    font-size:12.5px;
+    line-height:1.7;
+    color:#EDE6D4;
+  }
+  .event-card .btn{margin-top:18px;background:rgba(255,255,255,.12);border:1px solid var(--gold-soft);}
+
+  /* ---------- GIFT ---------- */
+  #gift{background:var(--cream-deep);}
+  #gift .intro{font-size:13px;line-height:1.8;color:var(--ink-soft);max-width:340px;margin:0 auto 30px;}
+  .gift-tab{
+    display:inline-block;
+    font-family:'Marcellus',serif;
+    font-size:11px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--forest);
+    background:var(--gold-soft);
+    padding:7px 18px;
+    border-radius:20px;
+    margin:0 0 16px;
+  }
+  .acc-card{
+    background:var(--forest);
+    color:#fff;
+    border-radius:14px;
+    padding:22px;
+    margin-bottom:16px;
+    text-align:left;
+  }
+  .acc-card .bank-logo{height:22px;width:auto;margin-bottom:14px;}
+  .acc-card .num{font-family:'Cormorant Garamond',serif;font-size:24px;letter-spacing:.04em;}
+  .acc-card .name{font-size:11.5px;letter-spacing:.08em;color:var(--gold-soft);margin-top:4px;text-transform:uppercase;}
+  .copy-btn{
+    margin-top:14px;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.35);
+    color:#fff;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    padding:8px 14px;
+    border-radius:20px;
+    cursor:pointer;
+    font-family:'Jost',sans-serif;
+  }
+  .addr-card{background:#fff;border:1px solid var(--gold-soft);border-radius:14px;padding:20px;text-align:left;}
+  .addr-card .num{font-size:13px;line-height:1.6;color:var(--ink);}
+  .wa-link{display:inline-block;margin-top:22px;font-size:12px;color:var(--forest);text-decoration:underline;}
+
+  /* ---------- RSVP ---------- */
+  #rsvp{background:var(--cream);}
+  .counts{display:flex;justify-content:center;gap:18px;margin:22px 0 30px;}
+  .counts div{font-family:'Cormorant Garamond',serif;font-size:13px;color:var(--ink-soft);}
+  .counts div b{display:block;font-size:26px;color:var(--forest);font-weight:600;}
+  form#rsvpForm{text-align:left;}
+  form#rsvpForm input[type=text],
+  form#rsvpForm textarea{
+    width:100%;
+    border:1px solid var(--gold-soft);
+    background:#fff;
+    border-radius:10px;
+    padding:11px 14px;
+    font-family:'Jost',sans-serif;
+    font-size:13px;
+    margin-bottom:12px;
+    color:var(--ink);
+  }
+  form#rsvpForm textarea{min-height:80px;resize:vertical;}
+  .radio-row{display:flex;gap:10px;margin-bottom:16px;}
+  .radio-row label{
+    flex:1;text-align:center;border:1px solid var(--gold-soft);border-radius:10px;
+    padding:9px 4px;font-size:11.5px;color:var(--ink-soft);cursor:pointer;
+  }
+  .radio-row input{display:none;}
+  .radio-row input:checked + span{color:var(--forest);font-weight:600;}
+  .radio-row label.active{background:var(--gold-soft);}
+  form#rsvpForm button{
+    width:100%;background:var(--forest);color:#fff;border:none;padding:12px;border-radius:10px;
+    font-family:'Jost',sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:12px;cursor:pointer;
+  }
+  .note{font-size:10.5px;color:var(--ink-soft);margin-top:8px;}
+  #commentList{margin-top:28px;text-align:left;}
+  .comment{border-bottom:1px solid var(--cream-deep);padding:14px 0;}
+  .comment .cname{font-weight:600;font-size:13px;color:var(--forest-deep);}
+  .comment .cstatus{font-size:10.5px;color:var(--gold);text-transform:uppercase;letter-spacing:.06em;}
+  .comment .ctext{font-size:12.5px;color:var(--ink-soft);margin-top:4px;}
+
+  /* ---------- CLOSING ---------- */
+  #closing{background:var(--forest-deep);color:#EDE6D4;}
+  #closing .photo-wrap{margin-bottom:24px;}
+  #closing p.msg{font-size:13.5px;line-height:1.9;max-width:340px;margin:0 auto 22px;color:#D9D2C0;}
+  #closing .signoff{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--sage);}
+  #closing .names{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:30px;margin-top:6px;color:#fff;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--forest-deep);color:var(--sage);text-align:center;padding:30px 20px 90px;font-size:11px;}
+  footer .pwby{letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px;}
+  footer img.kipa{height:20px;margin:0 auto 10px;}
+  footer a{color:var(--gold-soft);text-decoration:none;margin:0 8px;}
+
+  /* ---------- MUSIC TOGGLE ---------- */
+  #musicToggle{
+    position:fixed;
+    bottom:18px;
+    left:50%;
+    transform:translateX(-50%);
+    width:46px;height:46px;
+    border-radius:50%;
+    background:var(--forest);
+    border:2px solid var(--gold-soft);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:40;
+    cursor:pointer;
+    font-size:18px;
+  }
+
+  @media(min-width:481px){
+    body{padding:24px 0;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== COVER ===================== -->
+<div id="cover">
+  <div class="deco orn-top"><img src="https://by.menujuacara.id/wp-content/uploads/2025/12/motion-art-3-orn-atas-1.webp" alt="" onerror="this.parentElement.style.display='none'"></div>
+  <div class="eyebrow">The Wedding Of</div>
+  <div class="names">Risda</div>
+  <img class="amp" src="https://by.menujuacara.id/wp-content/uploads/2025/12/Tema-ART-5-1-2.png" alt="&" onerror="this.style.display='none'">
+  <div class="names">Fuad</div>
+  <div class="cover-date" id="coverDate">Jumat &amp; Sabtu, 26 – 27 Juni 2026</div>
+  <div class="to-block">
+    Kepada
+    <div class="to-name" id="toName">Tante Indah &amp; Om Ferdi Sekeluarga</div>
+  </div>
+  <button class="open-btn" id="openBtn">Buka Undangan</button>
+</div>
+
+<div class="app" id="app">
+
+  <!-- ===================== HERO ===================== -->
+  <section id="hero">
+    <div class="deco" style="position:relative;margin:-30px -28px 10px;">
+      <img src="https://by.menujuacara.id/wp-content/uploads/2025/12/motion-art-3-frame-2-1-e1723799775364-1.webp" alt="" onerror="this.parentElement.style.display='none'">
+    </div>
+    <div class="hero-photo reveal">
+      <img class="photo-img" src="https://by.menujuacara.id/wp-content/uploads/2025/12/Motion-Art-3-cwe-S1.jpg" alt="" onerror="this.parentElement.style.display='none'">
+      <img class="frame-deco" src="https://by.menujuacara.id/wp-content/uploads/2025/12/motion-art-3-frame-1-1.webp" alt="" onerror="this.style.display='none'">
+    </div>
+    <div class="reveal">
+      <div class="hero-date">Jumat &amp; Sabtu, 26 – 27 Juni 2026</div>
+      <div class="countdown">
+        <div class="box"><div class="num" id="cd-d">00</div><div class="unit">Hari</div></div>
+        <div class="box"><div class="num" id="cd-h">00</div><div class="unit">Jam</div></div>
+        <div class="box"><div class="num" id="cd-m">00</div><div class="unit">Menit</div></div>
+        <div class="box"><div class="num" id="cd-s">00</div><div class="unit">Detik</div></div>
+      </div>
+      <a class="btn" id="saveDateBtn" href="#" target="_blank" rel="noopener">Simpan Tanggal</a>
+      <div class="couple-photo reveal">
+        <img src="https://by.menujuacara.id/wp-content/uploads/2026/02/ascsacsacsacsavdsvdsvdsv.png" alt="" onerror="this.parentElement.style.display='none'">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== QUOTE ===================== -->
+  <section id="quote">
+    <div class="reveal">
+      <p>"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir."</p>
+      <div class="src">Q.S. Ar-Rum : 21</div>
+    </div>
+  </section>
+
+  <!-- ===================== PROFILE ===================== -->
+  <section id="profile">
+    <div class="person reveal">
+      <div class="photo-wrap"><img src="https://by.menujuacara.id/wp-content/uploads/2025/12/Motion-Art-3-cwe.jpg" alt="Risda" onerror="this.parentElement.style.background='var(--sage)'; this.remove();"></div>
+      <img class="frame-divider" src="https://by.menujuacara.id/wp-content/uploads/2025/12/motion-art-3-frame-5-1-1.webp" alt="" onerror="this.style.display='none'">
+      <div class="name">Risda Ayu Meris Liandri</div>
+      <div class="desc">Putri Kedua dari<br>Bpk Usman Kholiq Effendi &amp; Ibu Ulya Nur Rohmah</div>
+    </div>
+    <div class="person reveal">
+      <div class="photo-wrap"><img src="https://by.menujuacara.id/wp-content/uploads/2025/12/Motion-Art-3-cwo.jpg" alt="Fuad" onerror="this.parentElement.style.background='var(--sage)'; this.remove();"></div>
+      <img class="frame-divider" src="https://by.menujuacara.id/wp-content/uploads/2025/12/motion-art-3-frame-5-1-1.webp" alt="" onerror="this.style.display='none'">
+      <div class="name">Moh. Fuad Ismail</div>
+      <div class="desc">Putra Keempat dari<br>Bpk H. Ismail Arafah (Alm) &amp; Ibu Usamawati</div>
+    </div>
+  </section>
+
+  <!-- ===================== AKAD & RESEPSI ===================== -->
+  <section id="acara" style="background:var(--cream-deep);">
+    <div class="event-card reveal">
+      <div class="label">Akad Nikah</div>
+      <div class="day">Jumat</div>
+      <div class="date-num">26</div>
+      <div class="month">Juni 2026</div>
+      <div class="time">Pukul 08:00</div>
+      <div class="place">Kediaman Mempelai Wanita<br>Puri Bidara Blok C9 No.5<br>Rt 008 Rw 006, Tigaraksa,<br>Kab. Tangerang</div>
+      <a class="btn" href="https://maps.app.goo.gl/oPDNo6gqdHVx3Fdp8" target="_blank" rel="noopener">Lokasi Acara</a>
+    </div>
+    <div class="event-card reveal">
+      <div class="label">Resepsi</div>
+      <div class="day">Sabtu</div>
+      <div class="date-num">27</div>
+      <div class="month">Juni 2026</div>
+      <div class="time">Pukul 08:00 s/d 15.00</div>
+      <div class="place">Kediaman Mempelai Wanita<br>Puri Bidara Blok C9 No.5<br>Rt 008 Rw 006, Tigaraksa,<br>Kab. Tangerang</div>
+      <a class="btn" href="https://maps.app.goo.gl/oPDNo6gqdHVx3Fdp8" target="_blank" rel="noopener">Lokasi Acara</a>
+    </div>
+  </section>
+
+  <!-- ===================== GIFT ===================== -->
+  <section id="gift">
+    <div class="label">Wedding Gift</div>
+    <p class="intro reveal">Doa restu anda merupakan karunia yang sangat berarti bagi kami. Dan jika memberi adalah ungkapan tanda kasih Anda, Anda dapat memberi kado secara cashless.</p>
+
+    <div class="gift-tab reveal">Amplop Online</div>
+
+    <div class="acc-card reveal">
+      <img class="bank-logo" src="https://by.menujuacara.id/wp-content/uploads/2026/01/logo-white-jago-1024x316.png" alt="Jago" onerror="this.style.display='none'">
+      <div class="num">507849334643</div>
+      <div class="name">a/n Risda Ayu Meris Liandri</div>
+      <button class="copy-btn" onclick="copyText('507849334643', this)">Salin No. Rekening</button>
+    </div>
+
+    <div class="acc-card reveal">
+      <img class="bank-logo" src="https://by.menujuacara.id/wp-content/uploads/2025/12/BCA-white-Logo-3.png" alt="BCA" onerror="this.style.display='none'">
+      <div class="num">0241041696</div>
+      <div class="name">a/n Moh. Fuad Ismail</div>
+      <button class="copy-btn" onclick="copyText('0241041696', this)">Salin No. Rekening</button>
+    </div>
+
+    <div class="gift-tab reveal" style="margin-top:10px;">Kirim Kado</div>
+
+    <div class="addr-card reveal">
+      <div class="num">PURI BIDARA BLOK C9 NO.5 RT 008 RW 006, TIGARAKSA, KAB. TANGERANG</div>
+      <div style="font-size:11.5px;color:var(--ink-soft);margin-top:4px;">a/n RISDA AYU, 0895323309435</div>
+      <button class="copy-btn" style="background:var(--forest);border-color:var(--forest);margin-top:12px;" onclick="copyText('PURI BIDARA BLOK C9 NO.5 RT 008 RW 006, TIGARAKSA, KAB. TANGERANG', this)">Salin Alamat Kirim Kado</button>
+    </div>
+
+    <a class="wa-link reveal" href="http://wa.me/62895323309435?text=hai+saya+%5Bnama%5D+mau+konfirmasi+pengiriman+amplop+online+sebesar+%5B00.000%5D+mohon+di+cek+di+mobile+banking+semoga+berkah+ya+acaranya" target="_blank" rel="noopener">Konfirmasi Mempelai</a>
+  </section>
+
+  <!-- ===================== RSVP ===================== -->
+  <section id="rsvp">
+    <div class="label">Ucapan &amp; Do'a</div>
+    <p style="font-size:13px;color:var(--ink-soft);margin-top:6px;">Berikan Ucapan &amp; Doa</p>
+
+    <div class="counts reveal">
+      <div><b id="cnt-hadir">0</b>Hadir</div>
+      <div><b id="cnt-tidak">0</b>Tidak hadir</div>
+      <div><b id="cnt-ragu">0</b>Masih Ragu</div>
+    </div>
+
+    <form id="rsvpForm" class="reveal" onsubmit="return submitRsvp(event)">
+      <input type="text" id="rName" placeholder="Nama" required>
+      <textarea id="rMsg" placeholder="Ucapan &amp; Do'a" required minlength="2"></textarea>
+      <div class="radio-row" id="radioRow">
+        <label><input type="radio" name="status" value="Datang" checked><span>Datang</span></label>
+        <label><input type="radio" name="status" value="Tidak hadir"><span>Absen</span></label>
+        <label><input type="radio" name="status" value="Masih Ragu"><span>Mungkin</span></label>
+      </div>
+      <button type="submit">Kirim</button>
+      <div class="note">*Mohon maaf! Khusus untuk tamu undangan. *2 karakter minimum.</div>
+    </form>
+
+    <div id="commentList"></div>
+  </section>
+
+  <!-- ===================== CLOSING ===================== -->
+  <section id="closing">
+    <div class="photo-wrap reveal" style="width:130px;height:170px;margin:0 auto 6px;">
+      <img src="https://by.menujuacara.id/wp-content/uploads/2025/12/Motion-Art-3-cwe-SE.jpg" alt="" onerror="this.parentElement.style.display='none'">
+    </div>
+    <img class="frame-divider reveal" style="margin-bottom:22px;" src="https://by.menujuacara.id/wp-content/uploads/2025/12/motion-art-3-frame-5-1-1.webp" alt="" onerror="this.style.display='none'">
+    <p class="msg reveal">Merupakan suatu kehormatan dan kebahagiaan bagi kami, apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Atas kehadiran dan doa restunya, kami mengucapkan terima kasih.</p>
+    <div class="signoff reveal">Kami yang berbahagia</div>
+    <div class="names reveal">Risda &amp; Fuad</div>
+  </section>
+
+  <footer>
+    <div class="pwby">Powered by</div>
+    <img class="kipa" src="https://by.menujuacara.id/wp-content/uploads/2025/12/kipa-logo-baru-2-5-2.png" alt="Kipa" onerror="this.style.display='none'">
+    <div>
+      <a href="https://www.instagram.com/kipaproduction/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://kipainvitation.com/admin/" target="_blank" rel="noopener">Whatsapp</a>
+    </div>
+  </footer>
+</div>
+
+<button id="musicToggle" aria-label="Putar musik">♪</button>
+<audio id="bgAudio" loop>
+  <source src="https://by.menujuacara.id/wp-content/uploads/2025/12/Glenn-Fredly-Kasih-Putih.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  // ---- personalize recipient from ?to= query, default to the one from the original link ----
+  (function(){
+    var params = new URLSearchParams(window.location.search);
+    var to = params.get('to');
+    if(to && to.trim().length){
+      document.getElementById('toName').textContent = to.trim();
+    }
+  })();
+
+  // ---- open invitation ----
+  var cover = document.getElementById('cover');
+  var audio = document.getElementById('bgAudio');
+  var musicBtn = document.getElementById('musicToggle');
+  var playing = false;
+
+  document.getElementById('openBtn').addEventListener('click', function(){
+    cover.classList.add('hide');
+    document.body.style.overflow = 'auto';
+    audio.play().then(function(){
+      playing = true;
+      musicBtn.textContent = '❙❙';
+    }).catch(function(){ /* autoplay blocked, user can tap the music button */ });
+  });
+
+  musicBtn.addEventListener('click', function(){
+    if(playing){ audio.pause(); musicBtn.textContent='♪'; playing=false; }
+    else { audio.play(); musicBtn.textContent='❙❙'; playing=true; }
+  });
+
+  // ---- countdown to Akad Nikah: 26 Juni 2026, 08:00 WIB ----
+  var target = new Date("2026-06-26T08:00:00+07:00").getTime();
+  function tick(){
+    var now = new Date().getTime();
+    var diff = Math.max(0, target - now);
+    var d = Math.floor(diff/(1000*60*60*24));
+    var h = Math.floor((diff/(1000*60*60))%24);
+    var m = Math.floor((diff/(1000*60))%60);
+    var s = Math.floor((diff/1000)%60);
+    document.getElementById('cd-d').textContent = String(d).padStart(2,'0');
+    document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // ---- Save the Date (Akad start -> Resepsi end) ----
+  document.getElementById('saveDateBtn').href =
+    "https://www.google.com/calendar/render?action=TEMPLATE&text=Acara%20Pernikahan%20Risda%20dan%20Fuad&details&dates=20260626T080000/20260627T150000&location";
+
+  // ---- scroll reveal ----
+  var revealEls = document.querySelectorAll('.reveal');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('in'); });
+  }, {threshold:0.18});
+  revealEls.forEach(function(el){ io.observe(el); });
+
+  // ---- copy to clipboard ----
+  function copyText(text, btn){
+    navigator.clipboard.writeText(text).then(function(){
+      var old = btn.textContent;
+      btn.textContent = 'Tersalin!';
+      setTimeout(function(){ btn.textContent = old; }, 1500);
+    });
+  }
+
+  // ---- radio active styling ----
+  document.querySelectorAll('#radioRow label').forEach(function(label){
+    label.addEventListener('click', function(){
+      document.querySelectorAll('#radioRow label').forEach(function(l){ l.classList.remove('active'); });
+      label.classList.add('active');
+    });
+  });
+  document.querySelector('#radioRow label').classList.add('active');
+
+  // ---- RSVP (front-end only demo, not connected to a server) ----
+  var counts = {Datang:0, "Tidak hadir":0, "Masih Ragu":0};
+  function submitRsvp(e){
+    e.preventDefault();
+    var name = document.getElementById('rName').value.trim();
+    var msg = document.getElementById('rMsg').value.trim();
+    var status = document.querySelector('input[name=status]:checked').value;
+    if(!name || msg.length < 2) return false;
+
+    counts[status]++;
+    document.getElementById('cnt-hadir').textContent = counts['Datang'];
+    document.getElementById('cnt-tidak').textContent = counts['Tidak hadir'];
+    document.getElementById('cnt-ragu').textContent = counts['Masih Ragu'];
+
+    var card = document.createElement('div');
+    card.className = 'comment';
+    card.innerHTML = '<div class="cname">'+escapeHtml(name)+'</div>'+
+      '<div class="cstatus">'+escapeHtml(status)+'</div>'+
+      '<div class="ctext">'+escapeHtml(msg)+'</div>';
+    document.getElementById('commentList').prepend(card);
+
+    document.getElementById('rsvpForm').reset();
+    document.querySelectorAll('#radioRow label').forEach(function(l){ l.classList.remove('active'); });
+    document.querySelector('#radioRow label').classList.add('active');
+    return false;
+  }
+  function escapeHtml(s){
+    var d = document.createElement('div');
+    d.textContent = s;
+    return d.innerHTML;
+  }
+</script>
+</body>
+</html>
